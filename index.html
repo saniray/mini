@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Мини-форум</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="auth-card" id="auth-card">
+        <h1 class="title">Добро пожаловать</h1>
+        <p class="subtitle">Войдите, чтобы открыть мини-форум</p>
+        <form id="login-form" class="form">
+          <label class="field">
+            <span>Логин</span>
+            <input type="text" id="username" name="username" required />
+          </label>
+          <label class="field">
+            <span>Пароль</span>
+            <input type="password" id="password" name="password" required />
+          </label>
+          <button type="submit" class="button">Войти</button>
+          <p class="hint">
+            Тестовый логин: <code>user</code><br />
+            Тестовый пароль: <code>1234</code>
+          </p>
+          <p class="error" id="error-message"></p>
+        </form>
+      </section>
+
+      <section class="forum hidden" id="forum">
+        <header class="forum__header">
+          <div>
+            <h2 class="forum__title">Мини-форум</h2>
+            <p class="forum__subtitle" id="welcome-text"></p>
+          </div>
+          <button class="button button--secondary" id="logout-button">
+            Выйти
+          </button>
+        </header>
+
+        <section class="composer">
+          <h3>Новая тема</h3>
+          <form id="post-form" class="form form--inline">
+            <label class="field">
+              <span>Заголовок</span>
+              <input type="text" id="post-title" required />
+            </label>
+            <label class="field">
+              <span>Сообщение</span>
+              <textarea id="post-body" rows="3" required></textarea>
+            </label>
+            <button type="submit" class="button">Опубликовать</button>
+          </form>
+        </section>
+
+        <section class="posts" id="posts"></section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
